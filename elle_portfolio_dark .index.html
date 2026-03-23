@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elle Tseng | Social策划 · 品牌营销</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --gradient-orange: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FFB347 100%);
+            --gradient-blue: linear-gradient(135deg, #1E90FF 0%, #00CED1 100%);
+            --gradient-teal: linear-gradient(135deg, #20B2AA 0%, #3CB371 100%);
+            --gradient-purple: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0A0A0F;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(30, 144, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(32, 178, 170, 0.1) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+        
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5%, -5%); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        
+        .hero-text h1 span {
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        
+        .hero-tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        
+        .hero-tag {
+            padding: 8px 16px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 48px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px 16px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        
+        /* Hero Photo Area */
+        .hero-photo {
+            position: relative;
+        }
+        
+        .photo-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .photo-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        .photo-placeholder-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .photo-glow {
+            position: absolute;
+            top: -20%;
+            right: -20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.4) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+        }
+        
+        .photo-glow-blue {
+            position: absolute;
+            bottom: -20%;
+            left: -20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(30, 144, 255, 0.3) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+        }
+        
+        /* Section Title */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        
+        .section-label {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+        }
+        
+        .section-title span {
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Highlights Grid */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .highlight-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        .highlight-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-icon.orange { background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(247, 147, 30, 0.2) 100%); }
+        .highlight-icon.blue { background: linear-gradient(135deg, rgba(30, 144, 255, 0.2) 0%, rgba(0, 206, 209, 0.2) 100%); }
+        .highlight-icon.teal { background: linear-gradient(135deg, rgba(32, 178, 170, 0.2) 0%, rgba(60, 179, 113, 0.2) 100%); }
+        
+        .highlight-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .highlight-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        
+        .highlight-stat {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #FF6B35 0%, #1E90FF 50%, #20B2AA 100%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 48px;
+        }
+        
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -36px;
+            top: 8px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #FF6B35;
+            border: 3px solid #0A0A0F;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+        
+        .timeline-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .timeline-company {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .timeline-role {
+            font-size: 14px;
+            color: #FF6B35;
+            margin-top: 4px;
+        }
+        
+        .timeline-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            background: var(--glass);
+            border-radius: 20px;
+        }
+        
+        .timeline-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        
+        .timeline-tag {
+            font-size: 12px;
+            padding: 4px 12px;
+            background: rgba(255, 107, 53, 0.15);
+            color: #FFB347;
+            border-radius: 12px;
+        }
+        
+        .timeline-points {
+            list-style: none;
+        }
+        
+        .timeline-points li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .timeline-points li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #FF6B35;
+        }
+        
+        /* Works Section */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        
+        .work-card {
+            position: relative;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+        
+        .work-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .work-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(30, 144, 255, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .work-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .work-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        .work-placeholder-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+        
+        .work-content {
+            padding: 24px;
+        }
+        
+        .work-brand {
+            font-size: 12px;
+            color: #FF6B35;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .work-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .work-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        
+        .work-stats {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .work-stat {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .work-stat strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        /* Brands Section */
+        .brands-section {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 48px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        
+        .brand-category h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .brand-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .brand-item {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+        
+        .brand-item:hover {
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--text-primary);
+        }
+        
+        /* Quote Section */
+        .quote-section {
+            position: relative;
+            padding: 100px 0;
+        }
+        
+        .quote-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(30, 144, 255, 0.15) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 64px;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .quote-text {
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 0 auto 24px;
+        }
+        
+        .quote-author {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .contact-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .contact-title span {
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .contact-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        .contact-item span {
+            font-size: 24px;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: var(--gradient-orange);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 32px 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        /* Certifications */
+        .certifications {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 48px;
+        }
+        
+        .cert-badge {
+            padding: 10px 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            
+            .hero-text h1 {
+                font-size: 40px;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .brands-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-label {
+                writing-mode: horizontal-tb;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Elle Tseng</div>
+        <div class="nav-links">
+            <a href="#about">关于</a>
+            <a href="#highlights">亮点</a>
+            <a href="#experience">经历</a>
+            <a href="#works">作品</a>
+            <a href="#contact">联系</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>曾佳<br><span>Elle Tseng</span></h1>
+                    <p class="hero-subtitle">Social策划 · 品牌营销 · 内容策略</p>
+                    
+                    <div class="hero-tags">
+                        <span class="hero-tag">4年+行业经验</span>
+                        <span class="hero-tag">汽车/3C/家电</span>
+                        <span class="hero-tag">211新闻学</span>
+                    </div>
+                    
+                    <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8;">
+                        从盖世汽车的行业记者到IPG 4A的策略人，用4年时间走了一条「商业逻辑+脑洞创意」的复合路。写过稿、做过文案、赢过比稿、带过团队——比起「创意人」，我更想做「有策略思维的创意人」。<br><br>
+                        AI原住民，黑科技发烧友，编码0基础的人插上AI的翅膀也能飞。<br><span style="opacity: 0.7;">↓ 下滑来更了解我</span>
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">2.4亿</div>
+                            <div class="stat-label">单项目曝光峰值</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15w+</div>
+                            <div class="stat-label">抖音单条点赞</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">80w+</div>
+                            <div class="stat-label">B站单条播放量</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4+</div>
+                            <div class="stat-label">Leading比稿赢标</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-photo">
+                    <div class="photo-glow"></div>
+                    <div class="photo-glow-blue"></div>
+                    <div class="photo-card">
+                        <!-- 📸 在这里插入你的个人照片 -->
+                        <!-- <img src="your-photo.jpg" alt="Elle Tseng"> -->
+                        <div class="photo-placeholder">
+                            <svg class="photo-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <path d="M21 15l-5-5L5 21"/>
+                            </svg>
+                            <p>插入个人照片<br><span style="font-size: 12px; opacity: 0.7;">推荐尺寸: 600×800px</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="section" id="highlights">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">HIGHLIGHTS</span>
+                <h2 class="section-title">核心<span>亮点</span></h2>
+            </div>
+            
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon orange">🏆</div>
+                    <h3>比稿赢标</h3>
+                    <p>Leading主导赢标Nike、日产；核心参与赢标Lacoste、追觅；独立赢标乐橙</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon blue">📈</div>
+                    <h3>亿级项目操盘</h3>
+                    <p>大众安徽新车上市项目</p>
+                    <div class="highlight-stat">2.4亿+ 曝光</div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon teal">🔥</div>
+                    <h3>爆款内容产出</h3>
+                    <p>沃尔沃官号抖音点赞15万+，B站播放80万+，小红书爆文率27%</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon orange">👥</div>
+                    <h3>用户深度洞察</h3>
+                    <p>线下完成30+车主面对面访谈，输出5万字深度采访材料与VOC数据洞察</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon blue">🌍</div>
+                    <h3>全英呈案能力</h3>
+                    <p>戛纳幼狮中国区比赛入围，全英方案撰写+5分钟全英脱稿演讲</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon teal">🤖</div>
+                    <h3>AI工具创新</h3>
+                    <p>使用Claude开发官号多平台数据复盘月报自动生成工具，提升团队效率</p>
+                </div>
+            </div>
+            
+            <div class="certifications">
+                <div class="cert-badge">🏅 小红书种草师认证</div>
+                <div class="cert-badge">🌍 戛纳幼狮中国区入围</div>
+                <div class="cert-badge">📊 5+平台监测工具精通</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">EXPERIENCE</span>
+                <h2 class="section-title">职业<span>轨迹</span></h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">数皆智能（益普索集团）</div>
+                                <div class="timeline-role">Social Planning Supervisor</div>
+                            </div>
+                            <span class="timeline-date">2025.11 - 至今</span>
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">独立对客</span>
+                            <span class="timeline-tag">团队管理</span>
+                            <span class="timeline-tag">0-1搭建</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>独立主导纵横汽车Social业务，统筹1正职+3支剪辑团队，全链路对客交付</li>
+                            <li>线下完成30+车主访谈，输出5万字VOC洞察；4支车主故事视频均获好评</li>
+                            <li>0-1搭建官号，3月曝光500w+；用Claude开发数据月报自动生成工具</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background: #1E90FF; box-shadow: 0 0 20px rgba(30, 144, 255, 0.5);"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">海唐公关 + Free</div>
+                                <div class="timeline-role">Social Manager</div>
+                            </div>
+                            <span class="timeline-date">2025.09 - 2025.10</span>
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">高效交付</span>
+                            <span class="timeline-tag">汽车垂直</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>1个月独立交付13份方案，同时handle极氪、吉利星舰/星耀/星愿、领克</li>
+                            <li>主导极氪GT改色、星舰7上市全案，最快4天交付，一稿过，客户好评</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background: #20B2AA; box-shadow: 0 0 20px rgba(32, 178, 170, 0.5);"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">IPG集团 盟博广告</div>
+                                <div class="timeline-role">Social Planner</div>
+                            </div>
+                            <span class="timeline-date">2024.05 - 2025.06</span>
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">比稿赢标</span>
+                            <span class="timeline-tag">亿级项目</span>
+                            <span class="timeline-tag">爆款操盘</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>Leading主导赢标日产、Nike；核心参与赢标Lacoste、追觅；独立赢标乐橙</li>
+                            <li>参与大众安徽新车上市，社媒曝光2.4亿，互动600万+</li>
+                            <li>Lacoste「惊城大鳄」全平台曝光2700万，小红书爆文率27%</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background: #8B5CF6; box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">朗知公关</div>
+                                <div class="timeline-role">创意策划</div>
+                            </div>
+                            <span class="timeline-date">2023.05 - 2024.05</span>
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">爆款内容</span>
+                            <span class="timeline-tag">全流程</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>主导沃尔沃官号策划，产出抖音点赞15万+、B站播放80万+爆款内容</li>
+                            <li>路特斯/方太视频创意，从脚本到剪辑到线下跟片，全流程把控</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background: #EC4899; box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-company">盖世汽车</div>
+                                <div class="timeline-role">策划记者</div>
+                            </div>
+                            <span class="timeline-date">2022.06 - 2023.04</span>
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">行业深耕</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>深耕汽车行业一线报道，选题稿件多篇阅读破万</li>
+                            <li>合作盖世汽车研究院，撰写8篇深度行业报道</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section class="section" id="works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">WORKS</span>
+                <h2 class="section-title">项目<span>作品</span></h2>
+            </div>
+            
+            <div class="works-grid">
+                <!-- 作品1 -->
+                <div class="work-card">
+                    <div class="work-image">
+                        <!-- 📸 插入作品图片1 -->
+                        <!-- <img src="work1.jpg" alt="大众安徽新车上市"> -->
+                        <div class="work-placeholder">
+                            <div class="work-placeholder-icon">🚗</div>
+                            <p>插入项目图片</p>
+                        </div>
+                    </div>
+                    <div class="work-content">
+                        <div class="work-brand">大众安徽</div>
+                        <h3 class="work-title">新车上市社媒全案</h3>
+                        <p class="work-desc">参与新车上市整合传播，负责社媒内容策划与执行</p>
+                        <div class="work-stats">
+                            <div class="work-stat"><strong>2.4亿+</strong> 曝光</div>
+                            <div class="work-stat"><strong>600万+</strong> 互动</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品2 -->
+                <div class="work-card">
+                    <div class="work-image">
+                        <!-- 📸 插入作品图片2 -->
+                        <!-- <img src="work2.jpg" alt="Lacoste惊城大鳄"> -->
+                        <div class="work-placeholder">
+                            <div class="work-placeholder-icon">🐊</div>
+                            <p>插入项目图片</p>
+                        </div>
+                    </div>
+                    <div class="work-content">
+                        <div class="work-brand">Lacoste</div>
+                        <h3 class="work-title">「惊城大鳄」小红书种草</h3>
+                        <p class="work-desc">执行小红书种草项目，打造高爆文率内容矩阵</p>
+                        <div class="work-stats">
+                            <div class="work-stat"><strong>2700万</strong> 曝光</div>
+                            <div class="work-stat"><strong>27%</strong> 爆文率</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品3 -->
+                <div class="work-card">
+                    <div class="work-image">
+                        <!-- 📸 插入作品图片3 -->
+                        <!-- <img src="work3.jpg" alt="沃尔沃官号运营"> -->
+                        <div class="work-placeholder">
+                            <div class="work-placeholder-icon">🎬</div>
+                            <p>插入项目图片</p>
+                        </div>
+                    </div>
+                    <div class="work-content">
+                        <div class="work-brand">沃尔沃</div>
+                        <h3 class="work-title">品牌官号内容策划</h3>
+                        <p class="work-desc">主导官号内容策划，产出跨平台爆款视频</p>
+                        <div class="work-stats">
+                            <div class="work-stat"><strong>15万+</strong> 抖音点赞</div>
+                            <div class="work-stat"><strong>80万+</strong> B站播放</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品4 -->
+                <div class="work-card">
+                    <div class="work-image">
+                        <!-- 📸 插入作品图片4 -->
+                        <!-- <img src="work4.jpg" alt="纵横汽车账号搭建"> -->
+                        <div class="work-placeholder">
+                            <div class="work-placeholder-icon">📱</div>
+                            <p>插入项目图片</p>
+                        </div>
+                    </div>
+                    <div class="work-content">
+                        <div class="work-brand">纵横汽车</div>
+                        <h3 class="work-title">0-1品牌账号搭建</h3>
+                        <p class="work-desc">独立主导品牌官号从0到1搭建，含内容策划与团队统筹</p>
+                        <div class="work-stats">
+                            <div class="work-stat"><strong>500万+</strong> 3月曝光</div>
+                            <div class="work-stat"><strong>2.5k+</strong> 自然增粉</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">BRANDS</span>
+                <h2 class="section-title">服务<span>品牌</span></h2>
+            </div>
+            
+            <div class="brands-section">
+                <div class="brands-grid">
+                    <div class="brand-category">
+                        <h4>🚗 汽车</h4>
+                        <div class="brand-list">
+                            <div class="brand-item">大众安徽</div>
+                            <div class="brand-item">极氪</div>
+                            <div class="brand-item">沃尔沃</div>
+                            <div class="brand-item">日产</div>
+                            <div class="brand-item">吉利</div>
+                            <div class="brand-item">路特斯</div>
+                            <div class="brand-item">领克</div>
+                        </div>
+                    </div>
+                    <div class="brand-category">
+                        <h4>📱 3C / 家电</h4>
+                        <div class="brand-list">
+                            <div class="brand-item">Apple</div>
+                            <div class="brand-item">海尔</div>
+                            <div class="brand-item">追觅</div>
+                            <div class="brand-item">乐橙</div>
+                            <div class="brand-item">方太</div>
+                        </div>
+                    </div>
+                    <div class="brand-category">
+                        <h4>👕 快消 / 服饰</h4>
+                        <div class="brand-list">
+                            <div class="brand-item">Nike</div>
+                            <div class="brand-item">Lacoste</div>
+                            <div class="brand-item">汉堡王</div>
+                            <div class="brand-item">佳得乐</div>
+                        </div>
+                    </div>
+                    <div class="brand-category">
+                        <h4>🛠️ 工具技能</h4>
+                        <div class="brand-list">
+                            <div class="brand-item">小红书 · 抖音</div>
+                            <div class="brand-item">新榜 · 飞瓜</div>
+                            <div class="brand-item">灵犀 · 云图</div>
+                            <div class="brand-item">Claude · GPT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="quote-card">
+                <p class="quote-text">"策略是骨架，创意是灵魂，数据是验证。<br>好的Social内容，让品牌不只是被看到，而是被记住。"</p>
+                <p class="quote-author">— Elle Tseng</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="contact-title">期待与您<span>合作</span></h2>
+            <p class="contact-desc">如果您正在寻找一位懂策略、能出活、有数据的Social策划，欢迎联系我</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📱</span>
+                    15007126769
+                </div>
+                <div class="contact-item">
+                    <span>📧</span>
+                    miluarticle@126.com
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    上海
+                </div>
+            </div>
+            
+            <a href="mailto:miluarticle@126.com" class="cta-button">
+                发送邮件 →
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Elle Tseng. Made with ❤️</p>
+        </div>
+    </footer>
+
+</body>
+</html>
